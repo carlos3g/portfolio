@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { setUserProperties, track } from "@/lib/analytics";
 import { usePortfolioStore } from "@/store/use-portfolio-store";
 
 export function ThemeToggle() {
@@ -9,6 +10,9 @@ export function ThemeToggle() {
   const t = useTranslations("themeToggle");
 
   const handleClick = () => {
+    const next = usePortfolioStore.getState().theme === "dark" ? "light" : "dark";
+    track("theme_switch", { to: next });
+    setUserProperties({ ui_theme: next });
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches || !("startViewTransition" in document)) {
       toggleTheme();

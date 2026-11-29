@@ -1,8 +1,4 @@
-import {
-  ArrowUpRight,
-  FileText,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowUpRight, FileText, MessageCircle } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { CopyEmail } from "@/components/copy-email";
@@ -16,10 +12,20 @@ export async function Contact() {
   const t = await getTranslations("contact");
 
   const channels = [
-    { label: "LinkedIn", href: profile.linkedin, icon: LinkedinIcon },
-    { label: "GitHub", href: profile.github, icon: GithubIcon },
-    { label: "WhatsApp", href: profile.whatsapp, icon: MessageCircle },
-    { label: t("cv"), href: profile.cvUrl, icon: FileText },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      href: profile.linkedin,
+      icon: LinkedinIcon,
+    },
+    { id: "github", label: "GitHub", href: profile.github, icon: GithubIcon },
+    {
+      id: "whatsapp",
+      label: "WhatsApp",
+      href: profile.whatsapp,
+      icon: MessageCircle,
+    },
+    { id: "cv", label: t("cv"), href: profile.cvUrl, icon: FileText },
   ];
 
   return (
@@ -38,12 +44,15 @@ export async function Contact() {
               </div>
             </div>
             <ul className="grid content-end gap-3">
-              {channels.map(({ label, href, icon: Icon }) => (
+              {channels.map(({ id, label, href, icon: Icon }) => (
                 <li key={href}>
                   <a
                     href={href}
                     target="_blank"
                     rel="noreferrer"
+                    data-event={id === "cv" ? "cv_download" : "contact_click"}
+                    data-event-channel={id === "cv" ? undefined : id}
+                    data-event-location="contact"
                     className="channel flex items-center gap-4 rounded-[20px] border bg-surface p-4 font-semibold transition-colors hover:border-line-strong hover:bg-raised"
                   >
                     <span className="icon-tile">

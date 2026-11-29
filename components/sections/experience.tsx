@@ -69,7 +69,10 @@ export async function Experience() {
                   />
                   {rest.length > 0 && (
                     <details className="group">
-                      <summary className="mt-4 inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full font-semibold text-accent">
+                      <summary
+                        data-event="experience_expand"
+                        data-event-company={e.id}
+                        className="mt-4 inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full font-semibold text-accent">
                         <span className="group-open:hidden">
                           {t("showMore", { count: rest.length })}
                         </span>

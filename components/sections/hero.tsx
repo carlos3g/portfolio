@@ -73,13 +73,25 @@ export async function Hero() {
             style={step(5)}
           >
             <Button asChild>
-              <a href={profile.cvUrl} target="_blank" rel="noreferrer">
+              <a
+                href={profile.cvUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-event="cv_download"
+                data-event-location="hero"
+              >
                 <Download className="h-[18px] w-[18px]" aria-hidden="true" />
                 {t("ctaCv")}
               </a>
             </Button>
             <Button asChild variant="outline">
-              <a href="#contact">{t("ctaContact")}</a>
+              <a
+                href="#contact"
+                data-event="contact_cta"
+                data-event-location="hero"
+              >
+                {t("ctaContact")}
+              </a>
             </Button>
             <ul className="-ml-3 flex basis-full min-[561px]:mt-2">
               {socials.map(({ label, href, icon: Icon }) => (
@@ -90,6 +102,9 @@ export async function Hero() {
                     rel={href.startsWith("http") ? "noreferrer" : undefined}
                     aria-label={label}
                     title={label}
+                    data-event="contact_click"
+                    data-event-channel={label.toLowerCase()}
+                    data-event-location="hero"
                     className="icon-button"
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />

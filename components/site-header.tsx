@@ -7,6 +7,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { LocaleToggle } from "@/components/locale-toggle";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 import { usePortfolioStore, type SectionId } from "@/store/use-portfolio-store";
 
 const links = ["experience", "projects", "skills", "contact"] as const;
@@ -28,10 +29,15 @@ export function SiteHeader({ name, cvUrl }: { name: string; cvUrl: string }) {
   const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    const seen = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
+          if (!seen.has(entry.target.id)) {
+            seen.add(entry.target.id);
+            track("section_view", { section: entry.target.id });
+          }
           usePortfolioStore
             .getState()
             .setActiveSection(entry.target.id as SectionId);
@@ -84,6 +90,9 @@ export function SiteHeader({ name, cvUrl }: { name: string; cvUrl: string }) {
               key={id}
               href={`#${id}`}
               aria-current={activeSection === id ? "location" : undefined}
+              data-event="nav_click"
+              data-event-section={id}
+              data-event-location="header"
               className="nav-link"
             >
               {t(`links.${id}`)}
@@ -99,6 +108,8 @@ export function SiteHeader({ name, cvUrl }: { name: string; cvUrl: string }) {
               target="_blank"
               rel="noreferrer"
               aria-label={t("cvLabel")}
+              data-event="cv_download"
+              data-event-location="header"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               {t("cv")}
@@ -111,6 +122,7 @@ export function SiteHeader({ name, cvUrl }: { name: string; cvUrl: string }) {
             aria-controls="mobile-menu"
             aria-label={open ? t("closeMenu") : t("openMenu")}
             onClick={() => setOpen((v) => !v)}
+            data-event={open ? undefined : "menu_open"}
             className="icon-button h-10! w-10! min-[981px]:hidden"
           >
             {open ? (
@@ -133,6 +145,9 @@ export function SiteHeader({ name, cvUrl }: { name: string; cvUrl: string }) {
               <a
                 href={`#${id}`}
                 onClick={() => setOpen(false)}
+                data-event="nav_click"
+                data-event-section={id}
+                data-event-location="mobile_menu"
                 className="block py-4 text-lg font-semibold"
               >
                 {t(`links.${id}`)}

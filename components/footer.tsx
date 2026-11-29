@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { BrandMark } from "@/components/brand-mark";
+import { ConsentSettingsButton } from "@/components/consent-banner";
 import { getProfile } from "@/lib/portfolio-data";
 import type { Locale } from "@/i18n/routing";
 
@@ -53,6 +54,9 @@ export async function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   className={linkClass}
+                  data-event="contact_click"
+                  data-event-channel={s.label.toLowerCase()}
+                  data-event-location="footer"
                 >
                   {s.label}
                 </a>
@@ -66,9 +70,12 @@ export async function Footer() {
           <p>
             © {new Date().getFullYear()} {profile.name}
           </p>
-          <a href="#hero" className={linkClass}>
-            {t("toTop")}
-          </a>
+          <div className="flex gap-6">
+            <ConsentSettingsButton className={linkClass} />
+            <a href="#hero" className={linkClass}>
+              {t("toTop")}
+            </a>
+          </div>
         </div>
       </div>
     </footer>

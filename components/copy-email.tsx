@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/analytics";
 
 export function CopyEmail({ email }: { email: string }) {
   const t = useTranslations("contact");
@@ -11,6 +12,7 @@ export function CopyEmail({ email }: { email: string }) {
   const address = useRef<HTMLAnchorElement>(null);
 
   const copy = async () => {
+    track("email_copy");
     try {
       await navigator.clipboard.writeText(email);
       setStatus("copied");
@@ -29,6 +31,9 @@ export function CopyEmail({ email }: { email: string }) {
       <a
         ref={address}
         href={`mailto:${email}`}
+        data-event="contact_click"
+        data-event-channel="email"
+        data-event-location="contact"
         className="text-[clamp(1.1875rem,3.4vw,2.25rem)] font-bold leading-tight tracking-[-0.03em] underline-offset-8 [overflow-wrap:anywhere] hover:underline"
       >
         {email}

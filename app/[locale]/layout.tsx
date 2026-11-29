@@ -6,6 +6,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { AnalyticsEvents } from "@/components/analytics-events";
+import { ConsentBanner } from "@/components/consent-banner";
+import { GA_ID, consentBootScript } from "@/lib/analytics-config";
 import { ThemeBoot } from "@/components/theme-boot";
 import { THEME_STORAGE_KEY } from "@/lib/theme-storage";
 import { SITE_URL } from "@/lib/site";
@@ -102,6 +105,7 @@ export default async function LocaleLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+        <script dangerouslySetInnerHTML={{ __html: consentBootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -113,11 +117,13 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <ThemeBoot />
           {children}
+          <ConsentBanner />
+          <AnalyticsEvents />
         </NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
       </body>
-      <GoogleAnalytics gaId="G-MVVG4R41HS" />
+      <GoogleAnalytics gaId={GA_ID} />
     </html>
   );
 }

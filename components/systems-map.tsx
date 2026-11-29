@@ -14,6 +14,7 @@ import {
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type {
   SystemEdge,
@@ -76,7 +77,10 @@ export function SystemsMap({ data, title, subtitle, label }: Props) {
         type="button"
         aria-pressed={node.id === selectedId}
         data-lit={nodes.has(node.id)}
-        onClick={() => setSelectedId(node.id)}
+        onClick={() => {
+          setSelectedId(node.id);
+          track("map_select", { node: node.id });
+        }}
         className={cn("map-node", className)}
       >
         <span className="map-icon" aria-hidden="true">
@@ -158,6 +162,8 @@ export function SystemsMap({ data, title, subtitle, label }: Props) {
                 {h.text}{" "}
                 <a
                   href={h.href}
+                  data-event="map_company_click"
+                  data-event-company={h.company}
                   className="whitespace-nowrap font-semibold text-accent underline-offset-4 hover:underline"
                 >
                   {h.company}

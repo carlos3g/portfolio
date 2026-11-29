@@ -130,6 +130,9 @@ function ProjectBody({
               target="_blank"
               rel="noreferrer"
               className="text-link"
+              data-event="project_link"
+              data-event-project={p.id}
+              data-event-link={l.href.includes("github.com") ? "repository" : "website"}
             >
               {l.label}
               <span className="sr-only"> {p.title}</span>

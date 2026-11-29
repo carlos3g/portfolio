@@ -102,5 +102,12 @@
     "title": "Página não encontrada",
     "text": "Esse endereço não existe ou mudou de lugar.",
     "back": "Ir para o início"
+  },
+  "consent": {
+    "label": "Aviso de cookies",
+    "text": "Uso o Google Analytics, com cookies, para entender como as pessoas usam este site. Posso ativar?",
+    "accept": "Aceitar",
+    "decline": "Recusar",
+    "settings": "Cookies"
   }
 }

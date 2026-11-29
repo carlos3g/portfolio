@@ -76,6 +76,15 @@ Custom classes live in `@layer components` of `globals.css`: `.wrap`, `.section`
 
 Motion is CSS only: `.enter` runs on load; `.reveal`, `.rail-fill` and the header edge use scroll-driven animations inside `@supports (animation-timeline: view())`, so unsupported browsers just show the content. Everything is off under `prefers-reduced-motion`. Full-page screenshots show sections below the fold as hidden, because `.reveal` depends on scroll: capture by viewport.
 
+### Analytics and consent
+
+Two analytics run side by side: Vercel Web Analytics (cookieless, every visitor) and Google Analytics 4 (`GA_ID` in `lib/analytics-config.ts`), plus Vercel Speed Insights (currently disabled on the project, so it collects nothing).
+
+- GA uses **Consent Mode v2**. `consentBootScript` runs in `<head>` before gtag.js: consent is granted by default, except in `CONSENT_REGIONS` (Brazil, EEA, UK, Switzerland), where it is denied and GA sends cookieless pings until the visitor accepts. A stored answer (`c3g-consent` in `localStorage`) is applied immediately.
+- `components/consent-banner.tsx` asks once and saves the answer; the footer's "Cookies" button reopens it. Like the theme key, these constants live in a plain module because the server layout inlines them.
+- Events: add `data-event="name"` plus `data-event-<param>` attributes to any element; `components/analytics-events.tsx` sends them on click with one delegated listener, so Server Components need no client code. Client code calls `track()` from `lib/analytics.ts`. Current events: `cv_download`, `contact_click`, `contact_cta`, `email_copy`, `nav_click`, `menu_open`, `section_view`, `map_select`, `map_company_click`, `experience_expand`, `project_link`, `language_switch`, `theme_switch`, `consent_choice`; user properties `ui_theme`, `ui_language`, `reduced_motion`.
+- When testing locally, block `google-analytics.com` and `googletagmanager.com` in the browser, or your test hits land in the real GA property.
+
 ### shadcn/ui
 
 `components.json` is configured (style `new-york`, base color `neutral`, icon library `lucide`). Lucide 1.x has no brand icons; GitHub and LinkedIn are in `components/brand-icons.tsx`. Currently only `button` is installed in `components/ui/`. Add new primitives via `npx shadcn@latest add <component>` rather than hand-writing them. The `cn()` helper lives at `lib/utils.ts`.

@@ -112,10 +112,12 @@ interface SkillGroupSource {
 }
 
 interface ProfileSource
-  extends Omit<Profile, "title" | "tagline" | "summary"> {
+  extends Omit<Profile, "title" | "tagline" | "summary" | "cvUrl"> {
   title: Localized<string>;
   tagline: Localized<string>;
   summary: Localized<string>;
+  /** Each locale downloads the CV in its own language. */
+  cvUrl: Localized<string>;
 }
 
 const profileSource: ProfileSource = {
@@ -138,8 +140,10 @@ const profileSource: ProfileSource = {
   whatsapp: "https://wa.me/5586981313925",
   github: "https://github.com/carlos3g",
   linkedin: "https://www.linkedin.com/in/carlos3g",
-  cvUrl:
-    "https://github.com/carlos3g/curriculum-vitae/releases/latest/download/cv.pdf",
+  cvUrl: {
+    pt: "https://github.com/carlos3g/curriculum-vitae/releases/latest/download/cv.pdf",
+    en: "https://github.com/carlos3g/curriculum-vitae/releases/latest/download/cv-en.pdf",
+  },
 };
 
 const remote: Localized<string> = { pt: "Remoto", en: "Remote" };
@@ -560,6 +564,7 @@ export function getProfile(locale: Locale): Profile {
     title: L(profileSource.title, locale),
     tagline: L(profileSource.tagline, locale),
     summary: L(profileSource.summary, locale),
+    cvUrl: L(profileSource.cvUrl, locale),
   };
 }
 

@@ -102,5 +102,12 @@
     "title": "Page not found",
     "text": "This address doesn't exist or has moved.",
     "back": "Go to the home page"
+  },
+  "consent": {
+    "label": "Cookie notice",
+    "text": "I use Google Analytics, with cookies, to understand how people use this site. May I turn it on?",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Cookies"
   }
 }
