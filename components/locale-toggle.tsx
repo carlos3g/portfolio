@@ -19,7 +19,7 @@ export function LocaleToggle() {
       lang={next}
       aria-label={t("label")}
       title={t("label")}
-      className="icon-button !h-10 !w-auto !grid-flow-col gap-1.5 px-2.5 text-sm font-semibold"
+      className="icon-button h-10! w-auto! grid-flow-col! gap-1.5 px-2.5 text-sm font-semibold"
     >
       <Globe className="hidden h-[17px] w-[17px] min-[561px]:block" aria-hidden="true" />
       {t("short")}

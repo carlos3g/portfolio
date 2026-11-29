@@ -1,11 +1,10 @@
 import {
   ArrowUpRight,
   FileText,
-  Github,
-  Linkedin,
   MessageCircle,
 } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { CopyEmail } from "@/components/copy-email";
 import { SectionHeading } from "@/components/section-heading";
 import { getProfile } from "@/lib/portfolio-data";
@@ -17,8 +16,8 @@ export async function Contact() {
   const t = await getTranslations("contact");
 
   const channels = [
-    { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
-    { label: "GitHub", href: profile.github, icon: Github },
+    { label: "LinkedIn", href: profile.linkedin, icon: LinkedinIcon },
+    { label: "GitHub", href: profile.github, icon: GithubIcon },
     { label: "WhatsApp", href: profile.whatsapp, icon: MessageCircle },
     { label: t("cv"), href: profile.cvUrl, icon: FileText },
   ];

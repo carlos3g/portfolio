@@ -86,7 +86,7 @@ export function SystemsMap({ data, title, subtitle, label }: Props) {
           <span className="block text-[14px] font-semibold tracking-[-0.01em]">
             {node.label}
           </span>
-          <span className="map-tech mt-0.5 block text-[12.5px] text-muted">
+          <span className="map-tech mt-0.5 block text-[12.5px]">
             {node.tech}
           </span>
         </span>
@@ -107,7 +107,7 @@ export function SystemsMap({ data, title, subtitle, label }: Props) {
   };
 
   return (
-    <div className="card min-w-0 overflow-hidden !shadow-lift">
+    <div className="card min-w-0 overflow-hidden shadow-lift!">
       <div className="px-5 pt-5 min-[561px]:px-7 min-[561px]:pt-6">
         <h2 className="text-lg font-bold leading-snug tracking-[-0.02em]">
           {title}

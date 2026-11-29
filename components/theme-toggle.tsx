@@ -23,7 +23,7 @@ export function ThemeToggle() {
       onClick={handleClick}
       aria-label={t("label")}
       title={t("label")}
-      className="icon-button !h-10 !w-10"
+      className="icon-button h-10! w-10!"
     >
       <Moon className="h-[18px] w-[18px] dark:hidden" aria-hidden="true" />
       <Sun className="hidden h-[18px] w-[18px] dark:block" aria-hidden="true" />

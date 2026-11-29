@@ -10,13 +10,13 @@ Personal portfolio for **Carlos Mesquita** — Fullstack Developer working with 
 
 ## Stack
 
-[Next.js 15 (App Router)](https://nextjs.org) · [React 19](https://react.dev) · [TypeScript (strict)](https://www.typescriptlang.org) · [Tailwind CSS 3](https://tailwindcss.com) · [shadcn/ui](https://ui.shadcn.com) · [Zustand](https://zustand-demo.pmnd.rs) · [next-intl](https://next-intl.dev) · [Vercel Analytics & Speed Insights](https://vercel.com/docs/analytics) · deployed on [Vercel](https://vercel.com)
+[Next.js 16 (App Router)](https://nextjs.org) · [React 19](https://react.dev) · [TypeScript (strict)](https://www.typescriptlang.org) · [Tailwind CSS 4](https://tailwindcss.com) · [shadcn/ui](https://ui.shadcn.com) · [Zustand](https://zustand-demo.pmnd.rs) · [next-intl](https://next-intl.dev) · [Vercel Analytics & Speed Insights](https://vercel.com/docs/analytics) · deployed on [Vercel](https://vercel.com)
 
 ## Features
 
-- 🌐 **Bilingual** — Portuguese (default) and English, locale-prefixed URLs (`/`, `/en`), `hreflang` metadata, locale-aware `<Link>` and middleware-based detection via `next-intl`.
+- 🌐 **Bilingual** — Portuguese (default) and English, locale-prefixed URLs (`/`, `/en`), `hreflang` metadata, locale-aware `<Link>` and proxy-based detection via `next-intl`.
 - 🎨 **Dark / light themes** with FOUC-prevention boot script — preference persisted in `localStorage`.
-- ⚡ **Static rendering** — both locales pre-rendered at build time, middleware only handles redirects.
+- ⚡ **Static rendering** — both locales pre-rendered at build time, the proxy only handles redirects.
 - 📱 **Mobile-first responsive** layout, accessible nav with active-section tracking via `IntersectionObserver`.
 - 📊 **Vercel Analytics** + **Speed Insights** wired into the root layout.
 - 🚀 **CI/CD** — GitHub Actions builds every push and PR; Vercel's Git integration deploys production on push to `main` and previews on PRs.
@@ -47,7 +47,7 @@ Personal portfolio for **Carlos Mesquita** — Fullstack Developer working with 
 
 ## Local development
 
-Requires Node 20+ and Yarn 4 (Berry).
+Requires Node 24 and Yarn 4 (Berry).
 
 ```bash
 yarn install --immutable
@@ -73,7 +73,7 @@ messages/{pt,en}.json    # UI strings catalog
 lib/portfolio-data.ts    # Single source of truth for content (bilingual)
 lib/systems-map.ts       # Hero map, built from the same content
 store/                   # Zustand store (active section, theme)
-middleware.ts            # next-intl locale middleware
+proxy.ts                 # next-intl locale proxy
 ```
 
 All free-text portfolio content (summaries, narratives, highlights, etc.) lives in `lib/portfolio-data.ts` as `{ pt, en }` pairs and is consumed via locale-aware helpers (`getProfile`, `getExperience`, `getProjects`, ...). UI strings (nav labels, CTAs, eyebrows) live in `messages/{pt,en}.json`. See [`CLAUDE.md`](CLAUDE.md) for the full architecture notes.

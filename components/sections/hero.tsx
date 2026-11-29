@@ -1,5 +1,6 @@
-import { Download, Github, Laptop, Linkedin, Mail, MapPin } from "lucide-react";
+import { Download, Laptop, Mail, MapPin } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { SystemsMap } from "@/components/systems-map";
 import { Button } from "@/components/ui/button";
 import { getProfile } from "@/lib/portfolio-data";
@@ -15,8 +16,8 @@ export async function Hero() {
   const tMap = await getTranslations("map");
 
   const socials = [
-    { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
-    { label: "GitHub", href: profile.github, icon: Github },
+    { label: "LinkedIn", href: profile.linkedin, icon: LinkedinIcon },
+    { label: "GitHub", href: profile.github, icon: GithubIcon },
     { label: t("email"), href: `mailto:${profile.email}`, icon: Mail },
   ];
 

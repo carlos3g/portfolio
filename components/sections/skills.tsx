@@ -20,7 +20,7 @@ export async function Skills() {
     <section id="skills" className="section">
       <div className="wrap">
         <SectionHeading eyebrow={t("eyebrow")} title={t("heading")} />
-        <div className="reveal card mt-14 grid gap-px overflow-hidden !bg-line min-[861px]:grid-cols-2">
+        <div className="reveal card mt-14 grid gap-px overflow-hidden bg-line! min-[861px]:grid-cols-2">
           {groups.map((g, i) => {
             const Icon = icons[g.id] ?? Blocks;
             return (
@@ -43,7 +43,7 @@ export async function Skills() {
                   {g.items.map((item) => (
                     <li
                       key={item}
-                      className="chip !px-3.5 !py-1.5 !text-[15px] transition-colors hover:border-accent hover:text-accent"
+                      className="chip px-3.5! py-1.5! text-[15px]! transition-colors hover:border-accent hover:text-accent"
                     >
                       {item}
                     </li>

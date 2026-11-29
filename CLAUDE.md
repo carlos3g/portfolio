@@ -4,33 +4,33 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Package manager is **Yarn 4** (Berry, configured via `.yarnrc.yml` and `packageManager` field). Node 20+ required.
+Package manager is **Yarn 4** (Berry, configured via `.yarnrc.yml` and `packageManager` field). Node 24 required (`engines`), the same major as Vercel and CI.
 
 ```bash
 yarn install --immutable   # install (matches Vercel build)
 yarn dev                   # next dev (http://localhost:3000)
 yarn build                 # next build
 yarn start                 # next start (after build)
-yarn lint                  # next lint
+yarn typecheck             # tsc --noEmit (TypeScript 7)
 ```
 
-There is no test suite configured.
+There is no test suite or linter configured. If routes go missing right after a framework upgrade, delete `.next` and rebuild: a stale one from another version can produce a green build with missing routes.
 
 ## Architecture
 
-Single-page portfolio (Next.js 15 App Router, React 19, TypeScript strict, Tailwind 3) for Carlos Mesquita. The site is one route under `app/[locale]/page.tsx` composed of stacked sections, served in **Portuguese (default) and English**.
+Single-page portfolio (Next.js 16 App Router with Turbopack, React 19, TypeScript 7 strict, Tailwind 4) for Carlos Mesquita. The site is one route under `app/[locale]/page.tsx` composed of stacked sections, served in **Portuguese (default) and English**.
 
 ### i18n — `next-intl` with locale-prefixed routes
 
 - Locales live in `i18n/routing.ts` (`pt`, `en`; default `pt`; `localePrefix: "as-needed"`, so `/` serves PT and `/en` serves EN).
 - Server config: `i18n/request.ts` (loaded by the next-intl plugin in `next.config.ts`); navigation helpers (locale-aware `Link`, `useRouter`, `usePathname`): `i18n/navigation.ts`.
-- `middleware.ts` handles locale detection/redirects; matcher excludes `api`, `_next`, `_vercel`, and any path with a file extension.
+- `proxy.ts` (Next 16's name for middleware) handles locale detection/redirects; matcher excludes `api`, `_next`, `_vercel`, and any path with a file extension.
 - UI strings are in `messages/{pt,en}.json`. Read them via `getTranslations()` in Server Components and `useTranslations()` in Client Components. Both sides also need `getLocale()` / `useLocale()` to call the data helpers below.
 - The root layout (`app/[locale]/layout.tsx`) calls `setRequestLocale(locale)` (required for static rendering with `generateStaticParams`) and wraps children in `<NextIntlClientProvider>` so client components inherit messages without re-passing them. **Pages must call `setRequestLocale(locale)` too.**
 - `generateMetadata` produces locale-aware `<title>`, OG tags, and `alternates.languages` for `hreflang`.
 - The build pre-renders `/` (PT) and `/en` as static HTML — keep that working: don't introduce dynamic APIs in the layout/page without a deliberate reason.
 - Unknown paths hit `app/[locale]/[...rest]/page.tsx`, which calls `notFound()` and renders the localized `not-found.tsx`. Next renders that page on the client, so `ThemeBoot` applies the theme there.
-- The middleware matcher skips `/{pt,en}/opengraph-image` and `twitter-image`, so social crawlers get them without a redirect. Update it if a locale is added.
+- The proxy matcher skips `/{pt,en}/opengraph-image` and `twitter-image`, so social crawlers get them without a redirect. Update it if a locale is added.
 - `LocaleToggle` (`components/locale-toggle.tsx`) is a locale-aware `Link` to the same pathname, so it works without JS.
 
 ### Content is data, not markup — but bilingual
@@ -64,7 +64,7 @@ The store does **not** hold the locale — that comes from `next-intl` (URL is t
 
 ### Theming — class-based with FOUC-prevention boot script
 
-Tailwind is configured with `darkMode: "class"`. There is a single token set in `app/globals.css` (`:root` for light, `html.dark` for dark): `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent` (text, links, icons), `--fill` + `--on-fill` (solid orange `#f6821f`, always with dark text), `--soft`, `--raised`, `--line-strong`, the `--glow-*` aurora colors and the `--shadow-*` elevations. `tailwind.config.ts` exposes them as colors and also aliases the shadcn names (`background`, `primary`, `border`, ...) to the same tokens.
+Tailwind 4 is configured in CSS: there is no `tailwind.config`. `app/globals.css` declares the class-based `dark` variant and an `@theme inline` block. There is a single token set in `app/globals.css` (`:root` for light, `html.dark` for dark): `--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent` (text, links, icons), `--fill` + `--on-fill` (solid orange `#f6821f`, always with dark text), `--soft`, `--raised`, `--line-strong`, the `--glow-*` aurora colors and the `--elevation-*` shadows. `@theme inline` exposes them as colors and also aliases the shadcn names (`background`, `primary`, `border`, ...) to the same tokens. In Tailwind 4 utilities always beat `@layer components`, so don't put a utility on an element whose component class must change that property (e.g. the color of `.map-tech`).
 
 Text colors are checked for AA contrast, so don't lighten text with opacity.
 
@@ -78,7 +78,7 @@ Motion is CSS only: `.enter` runs on load; `.reveal`, `.rail-fill` and the heade
 
 ### shadcn/ui
 
-`components.json` is configured (style `new-york`, base color `neutral`, icon library `lucide`). Currently only `button` is installed in `components/ui/`. Add new primitives via `npx shadcn@latest add <component>` rather than hand-writing them. The `cn()` helper lives at `lib/utils.ts`.
+`components.json` is configured (style `new-york`, base color `neutral`, icon library `lucide`). Lucide 1.x has no brand icons; GitHub and LinkedIn are in `components/brand-icons.tsx`. Currently only `button` is installed in `components/ui/`. Add new primitives via `npx shadcn@latest add <component>` rather than hand-writing them. The `cn()` helper lives at `lib/utils.ts`.
 
 ### Path alias
 

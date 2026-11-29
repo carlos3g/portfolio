@@ -111,7 +111,7 @@ export function SiteHeader({ name, cvUrl }: { name: string; cvUrl: string }) {
             aria-controls="mobile-menu"
             aria-label={open ? t("closeMenu") : t("openMenu")}
             onClick={() => setOpen((v) => !v)}
-            className="icon-button !h-10 !w-10 min-[981px]:hidden"
+            className="icon-button h-10! w-10! min-[981px]:hidden"
           >
             {open ? (
               <X className="h-5 w-5" aria-hidden="true" />
